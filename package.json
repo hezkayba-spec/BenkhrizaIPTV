@@ -1,0 +1,66 @@
+{
+  "name": "benkhrizaIPTV",
+  "version": "0.0.1",
+  "private": true,
+  "author": "Imad Eddin",
+  "license": "MIT",
+  "description": "Local IPTV player with proxy discovery/testing and Jellyfin-inspired UI",
+  "type": "module",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "npm run typecheck",
+    "test": "vitest run",
+    "verify-release": "npm run typecheck && npm run test && npm run build",
+    "dist": "npm run build && electron-builder --win nsis --config.win.signAndEditExecutable=false"
+  },
+  "dependencies": {
+    "@iptv/xmltv": "^1.0.1",
+    "hls.js": "^1.5.17",
+    "@vitejs/plugin-react": "^4.3.1",
+    "undici": "^6.21.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "electron": "^31.3.1",
+    "electron-vite": "^2.2.0",
+    "electron-builder": "^25.0.5",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.1",
+    "vitest": "^2.1.8"
+  },
+  "build": {
+    "appId": "com.benkhriza.iptv",
+    "productName": "benkhrizaIPTV",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "out/**",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "out/main/index.js"
+    },
+    "win": {
+      "signAndEditExecutable": false,
+      "artifactName": "${productName}-Setup-${version}.${ext}",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
+
